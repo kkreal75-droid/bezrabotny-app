@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Безработный — Каталог</title>
+  <meta name="description" content="Официальный каталог бренда «Безработный». Первая коллекция." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Безработный — Каталог" />
+  <meta property="og:description" content="Лонгсливы из плотного хлопка и широкие штаны 420 г/м². Запишитесь в лист ожидания первой коллекции." />
+  <meta property="og:image" content="https://kkreal75-droid.github.io/bezrabotny-app/assets/bot_welcome.jpg" />
+  <meta property="og:url" content="https://kkreal75-droid.github.io/bezrabotny-app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="./assets/drop1_campaign_fast.webp" fetchpriority="high" />
+  <script id="tgWebAppScript" src="./assets/telegram-web-app.js" async></script>
+  <style>:root {
+  --bg: #FFFFFF;
+  --well: #FFFFFF;
+  --subtle: #F7F7F7;
+  --ink: #0A0A0A;
+  --muted: #767676;
+  --line: #EBEBEB;
+  --line-strong: #D0D0D0;
+  --err: #B02A2A;
+  --ok: #15603A;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --font: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.shell {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-bottom: 96px;
+  background: var(--bg);
+}
+
+/* Floating Cart Toast */
+.cart-toast {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 600px;
+  z-index: 90;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  animation: toastSlide 0.28s var(--ease-out);
+}
+
+@keyframes toastSlide {
+  from { opacity: 0; transform: translate(-50%, -12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.toast-open-btn {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: none;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Pure White Masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 12px 18px 8px;
+}
+
+.brand-mark {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+}
+
+.brand-mark-img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.bag-pill {
+  justify-self: end;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.bag-num {
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--subtle);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out);
+}
+
+.bag-num.has-items {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.subnav {
+  display: flex;
+  gap: 22px;
+  padding: 0 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav-link {
+  background: none;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  padding: 8px 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.subnav-link.is-active {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--ink);
+}
+
+/* Views */
+.view {
+  display: none;
+}
+
+.view.is-active {
+  display: block;
+}
+
+/* Campaign Concrete Hero + Filter Strip */
+.campaign-hero {
+  width: 100%;
+  background: #141414;
+  overflow: hidden;
+}
+
+.campaign-hero-img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+/* Pure White Product Grid */
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 14px;
+  row-gap: 30px;
+  padding: 20px 18px 36px;
+}
+
+.item-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-card.is-wide {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.item-well {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.item-card.is-wide .item-well {
+  aspect-ratio: 16 / 9.8;
+}
+
+.item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.item-card:active .item-img {
+  transform: scale(0.975);
+}
+
+.item-caption {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.item-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.item-foot-row {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.item-price-line {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.item-old {
+  font-size: 12.5px;
+  color: var(--muted);
+  text-decoration: line-through;
+  font-weight: 400;
+  margin-left: 5px;
+}
+
+.card-add-hint {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 9px;
+  background: var(--subtle);
+  color: var(--ink);
+}
+
+/* Character Lookbook Strip on Storefront */
+.lookbook-editorial {
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--line);
+}
+
+.lookbook-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 18px 14px;
+}
+
+.lookbook-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.lookbook-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lookbook-rail {
+  display: flex;
+  gap: 12px;
+  padding: 0 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lookbook-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.lookbook-shot {
+  flex: 0 0 196px;
+  scroll-snap-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.lookbook-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #F4F4F4;
+  overflow: hidden;
+}
+
+.lookbook-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.lookbook-shot:active .lookbook-frame img {
+  transform: scale(0.98);
+}
+
+.lookbook-shot-title {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lookbook-shot-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Colophon */
+.colophon {
+  margin: 8px 18px 0;
+  padding: 20px 0 12px;
+  border-top: 1px solid var(--line);
+}
+
+.colophon-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.colophon-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Subpages */
+.page-pad {
+  padding: 24px 18px 36px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.page-lead {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.fit-widget {
+  background: var(--subtle);
+  padding: 18px;
+  margin-bottom: 28px;
+}
+
+.fit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.fit-verdict {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.measure-group {
+  margin-top: 28px;
+}
+
+.measure-heading {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.clean-table th,
+.clean-table td {
+  padding: 10px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.clean-table th {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Underline Inputs */
+.u-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.u-field span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.u-field input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 8px 0 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+.u-field input:focus {
+  border-bottom-color: var(--ink);
+}
+
+/* Bottom Floating Cart Dock */
+.bottom-dock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  max-width: 640px;
+  z-index: 35;
+  padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, #FFFFFF 80%, rgba(255, 255, 255, 0));
+}
+
+.dock-btn {
+  width: 100%;
+  background: var(--ink);
+  color: #FFFFFF;
+  border: none;
+  padding: 15px 20px;
+  font-size: 14.5px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Spring Bottom Drawers */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-out);
+}
+
+.drawer-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92dvh;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.36s var(--ease-out);
+}
+
+.drawer-overlay.is-open .drawer-sheet {
+  transform: translate3d(0, 0, 0);
+}
+
+.drawer-handle-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px 10px;
+}
+
+.drawer-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.drawer-close {
+  position: absolute;
+  right: 18px;
+  top: 9px;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.drawer-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+}
+
+.drawer-foot {
+  padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: #FFFFFF;
+}
+
+.drawer-foot-split {
+  display: flex;
+  gap: 10px;
+}
+
+/* Pure White Swipe Gallery */
+.swipe-gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: #FFFFFF;
+}
+
+.swipe-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.swipe-slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 4.4;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.swipe-slide.is-loading {
+  background: linear-gradient(90deg, #F6F6F6 0%, #EFEFEF 50%, #F6F6F6 100%);
+  background-size: 200% 100%;
+  animation: slidePulse 1.1s ease-in-out infinite;
+}
+
+@keyframes slidePulse {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.swipe-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.swipe-slide.is-character {
+  background: #141414;
+}
+
+.swipe-slide.is-character img {
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.angle-tabs {
+  display: flex;
+  gap: 18px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.angle-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.angle-tab {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.angle-tab.is-active {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.product-meta {
+  padding: 18px 18px 24px;
+}
+
+.meta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.meta-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.meta-color {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.meta-price-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.meta-price {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.meta-old {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.meta-desc {
+  margin: 14px 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.meta-fabric {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Segmented Controls */
+.opt-section {
+  margin-top: 16px;
+}
+
+.opt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.text-action {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.seg-row {
+  display: grid;
+  gap: 8px;
+}
+
+.seg-4 { grid-template-columns: repeat(4, 1fr); }
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg-2 { grid-template-columns: repeat(2, 1fr); }
+
+.seg-btn {
+  background: var(--subtle);
+  border: 1px solid transparent;
+  padding: 11px 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+}
+
+.seg-btn.is-selected {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.btn-primary {
+  flex: 1;
+  width: 100%;
+  background: var(--ink);
+  color: #FFFFFF;
+  border: 1px solid var(--ink);
+  padding: 15px 18px;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s var(--ease-out);
+}
+
+.btn-primary.is-added {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 15px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-ghost-sm {
+  background: var(--subtle);
+  border: none;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Shopping Cart Items */
+.bag-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bag-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bag-thumb {
+  width: 62px;
+  height: 72px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.bag-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bag-row-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bag-row-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.bag-controls-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--subtle);
+  padding: 3px 10px;
+}
+
+.step-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.step-val {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bag-sum-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px 0;
+  font-size: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reassure-copy {
+  margin: 14px 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.clean-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.consent-chk {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--ink);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.inline-policy-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.err-msg {
+  font-size: 13px;
+  color: var(--err);
+  padding: 6px 0;
+}
+
+.empty-note {
+  font-size: 14px;
+  color: var(--muted);
+  padding: 12px 0 24px;
+}
+
+/* Confirmation */
+.confirm-screen {
+  padding-top: 28px;
+}
+
+.confirm-kicker {
+  font-size: 13px;
+  color: var(--ok);
+  font-weight: 500;
+}
+
+.confirm-code {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 4px 0 12px;
+}
+
+.confirm-text {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.confirm-summary {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* Orders & Admin */
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entry-card {
+  background: var(--subtle);
+  padding: 16px;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-pill {
+  font-size: 11.5px;
+  color: var(--ink);
+  background: #FFFFFF;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.metric-box {
+  background: var(--subtle);
+  padding: 14px;
+}
+
+.metric-val {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.metric-lbl {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.price-mini {
+  width: 80px;
+  background: var(--subtle);
+  border: 1px solid var(--line-strong);
+  padding: 6px 8px;
+  font-size: 13.5px;
+}
+
+.clean-select {
+  background: var(--subtle);
+  border: 1px solid var(--line-strong);
+  padding: 6px 10px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+  <script>
+    // Dismiss Telegram's native loading spinner at 0ms without waiting for telegram-web-app.js
+    (function(){
+      function postTg(ev, data){
+        var s = data ? JSON.stringify(data) : '';
+        try {
+          if (window.TelegramWebviewProxy && window.TelegramWebviewProxy.postEvent) {
+            window.TelegramWebviewProxy.postEvent(ev, s);
+          } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.performAction) {
+            window.webkit.messageHandlers.performAction.postMessage({eventType: ev, eventData: data || {}});
+          } else if (window.parent && window.parent !== window) {
+            window.parent.postMessage(JSON.stringify({eventType: ev, eventData: data}), '*');
+          }
+        } catch (_){}
+      }
+      postTg('web_app_ready');
+      postTg('web_app_expand');
+      postTg('web_app_set_header_color', {color_key: 'bg_color', color: '#FFFFFF'});
+      postTg('web_app_set_background_color', {color: '#FFFFFF'});
+    })();
+  </script>
+  <!-- Toast notification when item added to Cart -->
+  <div class="cart-toast" id="cartToast" hidden>
+    <span id="cartToastText">Добавлено в корзину</span>
+    <button type="button" class="toast-open-btn" id="btnToastOpenCart">Корзина →</button>
+  </div>
+
+  <div class="shell">
+    <!-- Pure White Minimal Masthead -->
+    <header class="masthead">
+      <div class="masthead-bar">
+        <div class="masthead-spacer"></div>
+        <button class="brand-mark" id="btnHome" type="button" aria-label="Каталог">
+          <img src="data:image/webp;base64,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" alt="Безработный" class="brand-mark-img" decoding="async" />
+        </button>
+        <button class="bag-pill" id="btnOpenBag" type="button">
+          <span>Корзина</span>
+          <span class="bag-num" id="bagCount">0</span>
+        </button>
+      </div>
+
+      <nav class="subnav" id="subNav" aria-label="Навигация">
+        <button class="subnav-link is-active" data-view="shop" type="button">Каталог</button>
+        <button class="subnav-link" data-view="sizes" type="button">Размеры</button>
+        <button class="subnav-link" data-view="orders" type="button">Мои заявки</button>
+        <button class="subnav-link" data-view="admin" id="navAdminBtn" type="button" hidden>Управление</button>
+      </nav>
+    </header>
+
+    <!-- VIEW: CATALOG -->
+    <main id="view-shop" class="view is-active">
+      <section class="campaign-hero">
+        <img src="./assets/drop1_campaign_fast.webp" alt="Безработный — Первая коллекция" class="campaign-hero-img" fetchpriority="high" decoding="sync" />
+      </section>
+
+      <section class="lookbook-grid" id="catalogGrid"></section>
+
+      <section class="lookbook-editorial" id="lookbookSection" hidden>
+        <div class="lookbook-head">
+          <h2 class="lookbook-heading">На персонаже</h2>
+          <span class="lookbook-note">Нажмите на образ, чтобы открыть вещь</span>
+        </div>
+        <div class="lookbook-rail" id="lookbookRail"></div>
+      </section>
+
+      <footer class="colophon">
+        <div class="colophon-line">
+          <span>Безработный</span>
+          <span>260 / 420 г/м²</span>
+        </div>
+        <p class="colophon-sub">Предварительный сбор заявок в лист ожидания первой коллекции — оплата при оформлении не взимается. Информация и ориентировочные цены носят справочный характер и не являются публичной офертой (ст. 437 ГК РФ).</p>
+        <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px 16px;">
+          <button type="button" class="text-action" id="btnFooterPrivacy">Политика обработки персональных данных</button>
+          <button type="button" class="text-action" id="btnFooterConsent">Согласие на обработку ПДн</button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- VIEW: FIT & MEASUREMENTS -->
+    <section id="view-sizes" class="view">
+      <div class="page-pad">
+        <h2 class="page-title">Посадка и замеры</h2>
+        <p class="page-lead">Свободный оверсайз силуэт и широкая прямая штанина. Введите рост для подбора размера:</p>
+
+        <div class="fit-widget">
+          <div class="fit-row">
+            <label class="u-field">
+              <span>Рост, см</span>
+              <input type="number" id="calcHeight" min="145" max="215" placeholder="182" inputmode="numeric" />
+            </label>
+            <label class="u-field">
+              <span>Вес, кг</span>
+              <input type="number" id="calcWeight" min="40" max="150" placeholder="76" inputmode="numeric" />
+            </label>
+          </div>
+          <div class="fit-verdict" id="fitResult">Введите ваш рост — подскажем размер верха и штанов.</div>
+        </div>
+
+        <div class="measure-group">
+          <h3 class="measure-heading">Лонгсливы · кулирка пенье 260 г/м²</h3>
+          <table class="clean-table" id="topsSizeTable">
+            <thead>
+              <tr><th>Разм.</th><th>Рост</th><th>Грудь</th><th>Длина</th><th>Рукав</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="measure-group">
+          <h3 class="measure-heading">Штаны широкие · диагональный футер 420 г/м²</h3>
+          <table class="clean-table" id="bottomsSizeTable">
+            <thead>
+              <tr><th>Разм.</th><th>Рост</th><th>Пояс</th><th>Длина</th><th>Низ</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: MY APPLICATIONS -->
+    <section id="view-orders" class="view">
+      <div class="page-pad">
+        <h2 class="page-title">Мои заявки</h2>
+        <div id="myOrdersList" class="stack-list"></div>
+        <div style="margin-top:28px; padding-top:16px; border-top:1px solid var(--line);">
+          <button type="button" class="text-action" id="btnDeleteMyData" style="color:var(--muted);">Отозвать согласие и удалить мои персональные данные (152-ФЗ)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: OWNER MANAGEMENT (STRICTLY FOR OWNER ID) -->
+    <section id="view-admin" class="view">
+      <div class="page-pad" id="adminStatusBox">
+        <h2 class="page-title" style="margin:0 0 8px;">Управление</h2>
+        <p class="page-lead" id="adminStatusText">Подключение к серверу базы данных в РФ...</p>
+        <button type="button" id="btnRetryAdmin" class="btn-outline" style="max-width:240px;" hidden>Повторить подключение</button>
+      </div>
+      <div class="page-pad" id="adminContent" hidden>
+        <div class="row-between">
+          <h2 class="page-title" style="margin:0;">Управление</h2>
+          <button type="button" id="btnExportXlsx" class="btn-ghost-sm">Excel (.xlsx)</button>
+        </div>
+
+        <div class="metrics-grid" id="adminKpis"></div>
+
+        <div class="measure-group">
+          <h3 class="measure-heading">Лист производства по размерам</h3>
+          <table class="clean-table" id="adminProdTable">
+            <thead>
+              <tr><th>Позиция</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>Шт.</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="measure-group">
+          <h3 class="measure-heading">Цены и наличие</h3>
+          <div id="adminCatalogList" class="admin-list"></div>
+        </div>
+
+        <div class="measure-group">
+          <div class="row-between" style="margin-bottom:12px;">
+            <h3 class="measure-heading" style="margin:0;">Заявки</h3>
+            <select id="adminOrderFilter" class="clean-select">
+              <option value="all">Все</option>
+              <option value="new">Новые</option>
+              <option value="contacted">В диалоге</option>
+              <option value="confirmed">Подтверждены</option>
+              <option value="shipped">Отправлены</option>
+              <option value="cancelled">Отменены</option>
+            </select>
+          </div>
+          <div id="adminOrdersList" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Bottom Cart Bar when items > 0 -->
+    <div class="bottom-dock" id="stickyBar" hidden>
+      <button type="button" class="dock-btn" id="btnStickyCheckout">
+        <span id="stickyItemsLabel">Корзина · 1 вещь</span>
+        <span id="stickyTotal">4 900 ₽ →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SPRING DRAWER: PRODUCT DETAIL -->
+  <div class="drawer-overlay" id="productModal" aria-hidden="true">
+    <div class="drawer-sheet" role="dialog" aria-modal="true">
+      <div class="drawer-handle-wrap" id="productHandle">
+        <div class="drawer-handle"></div>
+        <button type="button" class="drawer-close" id="btnCloseProduct" aria-label="Закрыть">Закрыть</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Touch Swipe Gallery -->
+        <div class="swipe-gallery" id="modalSwipeTrack"></div>
+        <div class="angle-tabs" id="modalThumbs"></div>
+
+        <div class="product-meta">
+          <div class="meta-header">
+            <div>
+              <h2 class="meta-title" id="modalTitle"></h2>
+              <div class="meta-color" id="modalColor"></div>
+            </div>
+            <div class="meta-price-col">
+              <div class="meta-price" id="modalPrice"></div>
+              <div class="meta-old" id="modalOldPrice" hidden></div>
+            </div>
+          </div>
+
+          <p class="meta-desc" id="modalDesc"></p>
+          <div class="meta-fabric" id="modalFabric"></div>
+
+          <!-- Single Product Sizes -->
+          <div id="singleSizeBlock" class="opt-section">
+            <div class="opt-header">
+              <span>Выберите размер</span>
+              <button type="button" class="text-action" id="btnModalSizeHelp">Таблица размеров</button>
+            </div>
+            <div class="seg-row seg-4" id="modalSizeGrid"></div>
+          </div>
+
+          <!-- Bundle Configurator -->
+          <div id="bundleConfigBlock" hidden>
+            <div class="opt-section">
+              <div class="opt-header"><span>Лонгслив — цвет</span></div>
+              <div class="seg-row seg-2" id="bundleTopColorGrid"></div>
+            </div>
+            <div class="opt-section">
+              <div class="opt-header"><span>Лонгслив — размер</span></div>
+              <div class="seg-row seg-4" id="bundleTopSizeGrid"></div>
+            </div>
+            <div class="opt-section">
+              <div class="opt-header"><span>Штаны широкие — цвет</span></div>
+              <div class="seg-row seg-2" id="bundleBottomColorGrid"></div>
+            </div>
+            <div class="opt-section">
+              <div class="opt-header"><span>Штаны широкие — размер</span></div>
+              <div class="seg-row seg-4" id="bundleBottomSizeGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-foot drawer-foot-split">
+        <button type="button" class="btn-primary" id="btnAddToBag">+ В корзину</button>
+        <button type="button" class="btn-outline" id="btnGoCartFromModal" hidden>Корзина (<span id="modalCartCnt">0</span>)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPRING DRAWER: SHOPPING CART & CHECKOUT -->
+  <div class="drawer-overlay" id="bagModal" aria-hidden="true">
+    <div class="drawer-sheet" role="dialog" aria-modal="true">
+      <div class="drawer-handle-wrap">
+        <div class="drawer-handle"></div>
+        <button type="button" class="drawer-close" id="btnCloseBag" aria-label="Закрыть">Закрыть</button>
+      </div>
+
+      <div class="drawer-body" id="bagFormWrap">
+        <div class="product-meta">
+          <div class="row-between" style="margin-bottom:16px;">
+            <h2 class="meta-title">Корзина</h2>
+            <button type="button" class="text-action" id="btnKeepShopping">+ Добавить ещё вещи</button>
+          </div>
+
+          <div id="bagEmptyState" class="empty-note" hidden>
+            Корзина пуста — выберите одну или несколько вещей в каталоге.
+          </div>
+
+          <div id="bagFilledState">
+            <div id="bagItemsList" class="bag-stack"></div>
+
+            <div class="bag-sum-line">
+              <span>Ориентировочно</span>
+              <strong id="bagTotalSum">0 ₽</strong>
+            </div>
+
+            <p class="reassure-copy">
+              Сейчас открыт сбор предварительных заявок в лист ожидания — оплата не списывается. Информация не является публичной офертой (ст. 437 ГК РФ).
+            </p>
+
+            <form id="checkoutForm" class="clean-form" novalidate>
+              <label class="u-field">
+                <span>Имя</span>
+                <input type="text" id="inpName" required placeholder="Ваше имя" autocomplete="name" />
+              </label>
+
+              <label class="u-field">
+                <span>Телефон</span>
+                <input type="tel" id="inpPhone" required placeholder="+7 999 000-00-00" autocomplete="tel" />
+              </label>
+
+              <label class="u-field">
+                <span>Telegram (@username)</span>
+                <input type="text" id="inpHandle" placeholder="@username" autocomplete="off" />
+              </label>
+
+              <label class="u-field">
+                <span id="lblAddressHint">Город (необязательно)</span>
+                <input type="text" id="inpAddress" placeholder="Например: Москва" />
+              </label>
+
+              <label class="u-field">
+                <span>Комментарий (необязательно)</span>
+                <input type="text" id="inpComment" placeholder="Рост / вес или пожелания" />
+              </label>
+
+              <label class="consent-row">
+                <input type="checkbox" id="inpConsent" class="consent-chk" />
+                <span>Даю <button type="button" class="inline-policy-link" id="btnCheckoutConsent">согласие на обработку персональных данных</button> для включения в лист ожидания и обратной связи по заявке в соответствии с <button type="button" class="inline-policy-link" id="btnCheckoutPrivacy">Политикой обработки ПДн</button> (152-ФЗ)</span>
+              </label>
+
+              <label class="consent-row">
+                <input type="checkbox" id="inpMarketingConsent" class="consent-chk" />
+                <span>Согласен получать уведомления о выходе коллекции, старте продаж и спецпредложениях в Telegram (ст. 18 № 38-ФЗ, отписка в 1 клик)</span>
+              </label>
+
+              <div id="checkoutError" class="err-msg" hidden></div>
+
+              <button type="submit" class="btn-primary" id="btnSubmitOrder" style="margin-top:4px;">
+                Записаться в лист ожидания
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation Screen -->
+      <div class="drawer-body" id="orderSuccessView" hidden>
+        <div class="product-meta confirm-screen">
+          <div class="confirm-kicker">Заявка в листе ожидания</div>
+          <div class="confirm-code" id="successOrderCode">BZ-1001</div>
+          <p class="confirm-text">
+            Мы зафиксировали выбранные позиции и размеры и свяжемся с вами в Telegram перед стартом отгрузки коллекции.
+          </p>
+          <div class="confirm-summary" id="successOrderSummary"></div>
+          <button type="button" class="btn-primary" id="btnSuccessDone">К моим заявкам</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPRING DRAWER: STANDALONE CONSENT TO PERSONAL DATA PROCESSING (Art. 9 Part 1 152-FZ) -->
+  <div class="drawer-overlay" id="consentModal" aria-hidden="true">
+    <div class="drawer-sheet" role="dialog" aria-modal="true">
+      <div class="drawer-handle-wrap">
+        <div class="drawer-handle"></div>
+        <button type="button" class="drawer-close" id="btnCloseConsent" aria-label="Закрыть">Закрыть</button>
+      </div>
+      <div class="drawer-body">
+        <div class="product-meta" style="font-size:13.5px; line-height:1.55;">
+          <h2 class="meta-title" style="margin-bottom:8px;">Согласие на обработку персональных данных</h2>
+          <p style="color:var(--muted); margin-top:0;" id="consentVersionInfo">Редакция 1.4 от 02.12.2026 (отдельный документ в соответствии с ч. 1 ст. 9 № 152-ФЗ)</p>
+          <p>Проставляя отметку (галочку) в соответствующем поле формы и нажимая кнопку «Записаться в лист ожидания», я свободно, своей волей и в своём интересе даю конкретное, предметное, информированное, сознательное и однозначное согласие на обработку моих персональных данных на следующих условиях:</p>
+          <p><strong>1. Оператор персональных данных:</strong> Белявский Кирилл Евгеньевич, ИНН 780546881991, адрес: г. Москва (контакты для обращений: Telegram-бот <code>@bezrabotny_drop_bot</code>, e-mail: <code>bezrabotny.shop@mail.ru</code>).</p>
+          <p><strong>2. Перечень передаваемых персональных данных:</strong> имя (или псевдоним), контактный номер телефона, публичное имя пользователя в мессенджере Telegram (<code>@username</code>) и технический идентификатор пользователя <code>Telegram ID</code> (при отправке формы внутри мессенджера), город (в случае заполнения поля по желанию), а также дополнительные сведения для подбора размера (рост, вес и иные данные, указанные пользователем в поле «Комментарий» по желанию).</p>
+          <p><strong>3. Цель обработки персональных данных:</strong> включение пользователя в лист ожидания первой коллекции «Безработный» (изучение предварительного спроса на изделия и размеры) и индивидуальная обратная связь с пользователем по оставленной предварительной заявке.</p>
+          <p><strong>4. Перечень действий с персональными данными:</strong> сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, блокирование, удаление и уничтожение персональных данных.</p>
+          <p><strong>5. Способ обработки и локализация:</strong> смешанная обработка персональных данных (с использованием средств автоматизации и без использования таких средств). Первичная запись, систематизация, накопление и хранение персональных данных осуществляются с использованием баз данных, находящихся на территории Российской Федерации (г. Москва, ЦОД Amvera Moscow-1, ч. 5 ст. 18 № 152-ФЗ). Контактные данные из анкеты не публикуются в открытом доступе и не передаются третьим лицам в рекламных целях.</p>
+          <p><strong>6. Срок действия согласия:</strong> до завершения сбора предварительных заявок на первую коллекцию «Безработный», но не более 1 (одного) года с момента предоставления настоящего согласия, либо до момента его отзыва субъектом персональных данных.</p>
+          <p><strong>7. Порядок и способы отзыва согласия:</strong> согласие может быть отозвано субъектом персональных данных в любой момент путём мгновенного самостоятельного удаления данных кнопкой «Отозвать согласие и удалить мои персональные данные» в разделе «Мои заявки» внутри приложения, отправкой команды <code>/delete_my_data</code> в Telegram-боте <code>@bezrabotny_drop_bot</code> либо направлением обращения по адресу электронной почты <code>bezrabotny.shop@mail.ru</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPRING DRAWER: PRIVACY POLICY (152-FZ) -->
+  <div class="drawer-overlay" id="privacyModal" aria-hidden="true">
+    <div class="drawer-sheet" role="dialog" aria-modal="true">
+      <div class="drawer-handle-wrap">
+        <div class="drawer-handle"></div>
+        <button type="button" class="drawer-close" id="btnClosePrivacy" aria-label="Закрыть">Закрыть</button>
+      </div>
+      <div class="drawer-body">
+        <div class="product-meta" style="font-size:13.5px; line-height:1.55;">
+          <h2 class="meta-title" style="margin-bottom:10px;">Политика обработки персональных данных</h2>
+          <p style="color:var(--muted); margin-top:0;" id="legalOperatorInfo"></p>
+          <p><strong>1. Оператор и цели обработки (152-ФЗ):</strong> обработку данных осуществляет Белявский Кирилл Евгеньевич (ИНН 780546881991, г. Москва; контакты: <code>@bezrabotny_drop_bot</code>, <code>bezrabotny.shop@mail.ru</code>) для включения пользователя в лист ожидания коллекции «Безработный» и обратной связи по выбранным позициям и размерам. До нажатия кнопки «Записаться в лист ожидания» с проставленной отметкой согласия персональные данные пользователей (включая Telegram ID, имя и @username) на сервере Оператора не сохраняются. Информация на витрине носит справочный характер и не является публичной офертой (ст. 437 ГК РФ); оплата при отправке заявки не взимается.</p>
+          <p><strong>2. Рассылка о выходе дропа в Telegram (ст. 18 № 38-ФЗ):</strong> уведомления в мессенджере Telegram о старте продаж и специальных предложениях направляются исключительно пользователям, самостоятельно проставившим отдельный чекбокс согласия на рассылку (факт и время согласия фиксируются отдельно). SMS-рассылки и рекламные звонки не осуществляются. Отписаться можно в любой момент кнопкой «Отписаться от рассылки» в сообщении, командой <code>/unsubscribe</code> в боте либо письмом на <code>bezrabotny.shop@mail.ru</code>.</p>
+          <p><strong>3. Минимальный перечень ПДн, действия и способ обработки:</strong> имя (или псевдоним), контактный номер телефона, город (по желанию), публичное имя пользователя <code>@username</code> и технический идентификатор <code>Telegram ID</code> (при отправке заявки внутри мессенджера), а также дополнительные сведения для подбора размера (рост, вес и иные данные, указанные пользователем в поле «Комментарий» по желанию). Способ обработки: смешанная обработка персональных данных (с использованием средств автоматизации и без их использования). Перечень действий: сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, блокирование, удаление и уничтожение. Специальные и биометрические данные не собираются; внешние рекламные и аналитические счётчики не используются.</p>
+          <p><strong>4. Правовые основания, сроки и локализация в РФ:</strong> правовое основание — отдельное добровольное согласие субъекта ПДн (ст. 6, ч. 1 ст. 9 152-ФЗ). Срок хранения — до завершения сбора предзаявок на коллекцию, но не более 1 года с момента предоставления согласия либо до отзыва согласия. Первичная запись, систематизация, накопление и хранение данных граждан РФ осуществляются в базах данных на территории РФ (г. Москва, ЦОД Amvera Moscow-1, ч. 5 ст. 18 152-ФЗ).</p>
+          <p><strong>5. Отзыв согласия и уничтожение ПДн:</strong> вы можете в любой момент мгновенно удалить свои персональные данные кнопкой «Отозвать согласие и удалить мои персональные данные» во вкладке «Мои заявки», командой <code>/delete_my_data</code> в боте либо обращением на <code>bezrabotny.shop@mail.ru</code> (срок рассмотрения письменного обращения — не более 10 рабочих дней, ст. 21 152-ФЗ).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>window.__BOOT__ = {"api_base":"https://bezrabotni-bezrabotnyshop228.msk1.amvera.tech","brand":{"name":"Безработный","drop_title":"Первая коллекция","subtitle":"ОСНОВАНО НА БЕЗРАБОТИЦЕ | BASED ON UNEMPLOYMENT","preorder_notice":"Предварительный сбор заявок в лист ожидания первой коллекции — оплата не взимается. Не является публичной офертой (ст. 437 ГК РФ).","legal":{"operator_name":"Белявский Кирилл Евгеньевич (ИНН 780546881991, г. Москва)","contact_email":"bezrabotny.shop@mail.ru","contact_tg":"@bezrabotny_drop_bot","data_location":"Российская Федерация (г. Москва, ЦОД Amvera Moscow-1)","policy_version":"1.4 от 02.12.2026","consent_version":"1.4 от 02.12.2026"},"currency":"₽","lookbook":[{"title":"Частный борт","caption":"Лонгслив чёрный · Штаны серые","thumb":"./assets/char_jet_black_back_sm.webp","full":"./assets/char_jet_black_back.webp","product_id":"ls-black","slide_idx":0},{"title":"Пентхаус Сити","caption":"Лонгслив молочный · Штаны чёрные","thumb":"./assets/char_penthouse_milk_back_sm.webp","full":"./assets/char_penthouse_milk_back.webp","product_id":"ls-milk","slide_idx":0},{"title":"Москва-Сити","caption":"Полный сет в чёрном","thumb":"./assets/char_ferrari_moscow_sm.webp","full":"./assets/char_ferrari_moscow.webp","product_id":"full-set","slide_idx":0},{"title":"Вертолёт на дачу","caption":"Лонгслив молочный · Штаны чёрные","thumb":"./assets/char_heli_milk_front_sm.webp","full":"./assets/char_heli_milk_front.webp","product_id":"ls-milk","slide_idx":0},{"title":"Продукты 24","caption":"Штаны широкие · Чёрный","thumb":"./assets/char_panelka_night_black_sm.webp","full":"./assets/char_panelka_night_black.webp","product_id":"pants-black","slide_idx":0},{"title":"За продуктами","caption":"Штаны широкие · Серый меланж","thumb":"./assets/char_market_grey_pants_sm.webp","full":"./assets/char_market_grey_pants.webp","product_id":"pants-grey","slide_idx":0}],"delivery_methods":[{"id":"cdek_pvz","label":"СДЭК","full_label":"СДЭК до пункта выдачи","hint":"Город и удобный адрес ПВЗ СДЭК"},{"id":"moscow_courier","label":"Курьер","full_label":"Курьер по Москве","hint":"Улица, дом и удобное время"},{"id":"pochta_cis","label":"Почта / СНГ","full_label":"Почта России / СНГ","hint":"Страна, город, улица и индекс"}],"size_guide":{"tops":[{"size":"S","height":"162–172 см","chest":"58 см","length":"69 см","sleeve":"61 см"},{"size":"M","height":"170–180 см","chest":"61 см","length":"72 см","sleeve":"63 см"},{"size":"L","height":"178–188 см","chest":"64 см","length":"75 см","sleeve":"65 см"},{"size":"XL","height":"185–196 см","chest":"67 см","length":"78 см","sleeve":"67 см"}],"bottoms":[{"size":"S","height":"162–172 см","waist":"34–44 см","outseam":"103 см","hem":"27 см"},{"size":"M","height":"170–180 см","waist":"37–47 см","outseam":"106 см","hem":"28 см"},{"size":"L","height":"178–188 см","waist":"40–50 см","outseam":"110 см","hem":"29.5 см"},{"size":"XL","height":"185–196 см","waist":"43–53 см","outseam":"114 см","hem":"31 см"}]}},"products":[{"id":"ls-black","sku":"01","title":"Лонгслив чёрный","color_label":"Глубокий чёрный","spec_short":"260 г/м², кулирка пенье","category":"tops","price":4900,"old_price":null,"available":true,"is_bundle":false,"sizes":["S","M","L","XL"],"fabric":"100% хлопок кулирка пенье, 260 г/м². Шелкография.","description":"Свободный крой со спущенным плечом и плотной горловиной. Миниатюрная каллиграфия на груди и крупная арка «Безработный» во всю спину.","images":[{"url":"./assets/ls_black_back.webp","jpg":"./assets/ls_black_back.jpg","caption":"Спина"},{"url":"./assets/ls_black_front.webp","jpg":"./assets/ls_black_front.jpg","caption":"Спереди"},{"url":"./assets/ls_black_both.webp","jpg":"./assets/ls_black_both.jpg","caption":"Оба вида"}],"card_thumb":"./assets/ls_black_back_card.webp"},{"id":"ls-milk","sku":"02","title":"Лонгслив молочный","color_label":"Натуральный молочный","spec_short":"260 г/м², кулирка пенье","category":"tops","price":4900,"old_price":null,"available":true,"is_bundle":false,"sizes":["S","M","L","XL"],"fabric":"100% хлопок кулирка пенье, 260 г/м². Шелкография.","description":"Свободный лонгслив в натуральном молочном оттенке хлопка. Контрастная тёмная каллиграфия на груди и от рукава до рукава на спине.","images":[{"url":"./assets/ls_milk_back.webp","jpg":"./assets/ls_milk_back.jpg","caption":"Спина"},{"url":"./assets/ls_milk_front.webp","jpg":"./assets/ls_milk_front.jpg","caption":"Спереди"},{"url":"./assets/ls_milk_both.webp","jpg":"./assets/ls_milk_both.jpg","caption":"Оба вида"}],"card_thumb":"./assets/ls_milk_back_card.webp"},{"id":"pants-grey","sku":"03","title":"Штаны широкие","color_label":"Серый меланж","spec_short":"420 г/м², диагональный футер","category":"bottoms","price":5900,"old_price":null,"available":true,"is_bundle":false,"sizes":["S","M","L","XL"],"fabric":"100% хлопок диагональный футер без начёса, 420 г/м².","description":"Тяжёлые широкие прямые штаны со свободным падением на обувь. Мягкий пояс со шнуром и вертикальная белая каллиграфия вдоль бедра.","images":[{"url":"./assets/pants_grey_front.webp","jpg":"./assets/pants_grey_front.jpg","caption":"Спереди"},{"url":"./assets/pants_grey_back.webp","jpg":"./assets/pants_grey_back.jpg","caption":"Сзади"},{"url":"./assets/pants_grey_both.webp","jpg":"./assets/pants_grey_both.jpg","caption":"Оба вида"},{"url":"./assets/pants_duo_v2.webp?v=3","jpg":"./assets/pants_duo_v2.jpg?v=3","caption":"Два цвета"}],"card_thumb":"./assets/pants_grey_front_card.webp?v=3"},{"id":"pants-black","sku":"04","title":"Штаны широкие","color_label":"Чёрный","spec_short":"420 г/м², диагональный футер","category":"bottoms","price":5900,"old_price":null,"available":true,"is_bundle":false,"sizes":["S","M","L","XL"],"fabric":"100% хлопок диагональный футер без начёса, 420 г/м².","description":"Широкие штаны из плотного диагонального футера 420 г/м² — держат чистую форму и не вытягиваются. Контрастная белая шелкография.","images":[{"url":"./assets/pants_black_front.webp?v=3","jpg":"./assets/pants_black_front.jpg?v=3","caption":"Спереди"},{"url":"./assets/pants_black_back.webp?v=3","jpg":"./assets/pants_black_back.jpg?v=3","caption":"Сзади"},{"url":"./assets/pants_black_both.webp?v=3","jpg":"./assets/pants_black_both.jpg?v=3","caption":"Оба вида"},{"url":"./assets/pants_duo_v2.webp?v=3","jpg":"./assets/pants_duo_v2.jpg?v=3","caption":"Два цвета"}],"card_thumb":"./assets/pants_black_front_card.webp?v=3"},{"id":"full-set","sku":"SET","title":"Полный сет (Лонгслив + Штаны)","color_label":"Любое сочетание цветов и размеров","spec_short":"Специальная цена комплекта","category":"sets","price":9500,"old_price":10800,"available":true,"is_bundle":true,"bundle_options":{"top_colors":[{"id":"ls-black","label":"Чёрный"},{"id":"ls-milk","label":"Молочный"}],"bottom_colors":[{"id":"pants-grey","label":"Серый меланж"},{"id":"pants-black","label":"Чёрный"}],"sizes":["S","M","L","XL"]},"fabric":"Лонгслив 260 г/м² пенье + Штаны широкие 420 г/м² диагональ.","description":"Соберите комплект со скидкой: выберите цвет и размер лонгслива и цвет и размер широких штанов.","images":[{"url":"./assets/drop1_campaign_hd.webp","jpg":"./assets/bot_welcome.jpg","caption":"Коллекция"},{"url":"./assets/ls_black_both.webp","jpg":"./assets/ls_black_both.jpg","caption":"Лонгслив чёрный"},{"url":"./assets/ls_milk_both.webp","jpg":"./assets/ls_milk_both.jpg","caption":"Лонгслив молочный"},{"url":"./assets/pants_duo_v2.webp?v=3","jpg":"./assets/pants_duo_v2.jpg?v=3","caption":"Штаны широкие"}],"card_thumb":"./assets/drop1_campaign_fast.webp"}],"bot_username":"bezrabotny_drop_bot","admin_ids":[1327554646,1356693276]};</script>
+  <script>(() => {
+  // Parse Telegram launch parameters immediately from URL hash so slow external telegram.org script never blocks UI
+  function parseHashLaunchData() {
+    try {
+      const rawHash = (window.location.hash || '').replace(/^#/, '');
+      const hp = new URLSearchParams(rawHash);
+      const sp = new URLSearchParams(window.location.search);
+      let initData = hp.get('tgWebAppData') || sp.get('tgWebAppData') || '';
+      let startParam = hp.get('tgWebAppStartParam') || sp.get('tgWebAppStartParam') || '';
+      if (!initData) {
+        try {
+          const cached = sessionStorage.getItem('__telegram__initParams');
+          if (cached) {
+            const parsedCache = JSON.parse(cached);
+            initData = parsedCache.tgWebAppData || '';
+            if (!startParam) startParam = parsedCache.tgWebAppStartParam || '';
+          }
+        } catch (_) {}
+      }
+      let user = null;
+      if (initData) {
+        const inner = new URLSearchParams(initData);
+        if (!startParam) startParam = inner.get('start_param') || '';
+        const uStr = inner.get('user');
+        if (uStr) user = JSON.parse(uStr);
+      }
+      return { initData, user, startParam };
+    } catch (_) {
+      return { initData: '', user: null, startParam: '' };
+    }
+  }
+
+  const hashLaunch = parseHashLaunchData();
+
+  function getTg() {
+    return window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  }
+
+  function applyTgChrome() {
+    const tg = getTg();
+    if (!tg) return;
+    try { tg.ready(); } catch (_) {}
+    try { tg.expand(); } catch (_) {}
+    try { tg.setHeaderColor('#FFFFFF'); tg.setBackgroundColor('#FFFFFF'); } catch (_) {}
+  }
+
+  applyTgChrome();
+  const tgScriptEl = document.getElementById('tgWebAppScript');
+  if (tgScriptEl) {
+    tgScriptEl.addEventListener('load', () => {
+      applyTgChrome();
+      prefillTelegramUser();
+      syncAdminTabVisibility();
+    });
+  }
+
+  const STORAGE_BAG_KEY = 'bz_bag_v2';
+  const STORAGE_TOKENS_KEY = 'bz_order_tokens_v1';
+  const STORAGE_ADMIN_KEY = 'bz_admin_code_v1';
+
+  const urlAdminCode = new URLSearchParams(window.location.search).get('admin');
+  if (urlAdminCode) {
+    localStorage.setItem(STORAGE_ADMIN_KEY, urlAdminCode.trim());
+  }
+
+  const STATUS_NAMES = {
+    new: 'Новая заявка',
+    contacted: 'В диалоге',
+    confirmed: 'Подтверждена',
+    shipped: 'Отправлена',
+    cancelled: 'Отменена',
+  };
+
+  const boot = window.__BOOT__ || { brand: null, products: [] };
+  const API_BASE = boot.api_base ? String(boot.api_base).replace(/\/$/, '') : '';
+  let toastTimer = null;
+
+  function normalizeCatalogPaths(products, brand) {
+    if (!API_BASE) return { products, brand };
+    const fix = u => (typeof u === 'string' && u.startsWith('/assets/')) ? `.${u}` : u;
+    const fixedProds = (products || []).map(p => ({
+      ...p,
+      card_thumb: fix(p.card_thumb),
+      images: (p.images || []).map(im => ({ ...im, url: fix(im.url), preview: fix(im.preview), jpg: fix(im.jpg) })),
+    }));
+    const fixedBrand = brand ? {
+      ...brand,
+      lookbook: (brand.lookbook || []).map(sh => ({ ...sh, thumb: fix(sh.thumb), full: fix(sh.full) })),
+    } : brand;
+    return { products: fixedProds, brand: fixedBrand };
+  }
+
+  // Fast RAM image cache & priority loader so opening a garment has 0ms blank screen
+  const loadedUrls = new Set();
+  const inflightLoads = new Map();
+  let drawerLoadToken = 0;
+  let isDrawerOpenNow = false;
+
+  function preloadImage(url) {
+    if (!url) return Promise.resolve(false);
+    if (loadedUrls.has(url)) return Promise.resolve(true);
+    if (inflightLoads.has(url)) return inflightLoads.get(url);
+
+    const p = new Promise(resolve => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        loadedUrls.add(url);
+        inflightLoads.delete(url);
+        if (img.decode) {
+          img.decode().catch(() => {}).finally(() => resolve(true));
+        } else {
+          resolve(true);
+        }
+      };
+      img.onerror = () => {
+        inflightLoads.delete(url);
+        resolve(false);
+      };
+      img.src = url;
+    });
+    inflightLoads.set(url, p);
+    return p;
+  }
+
+  function getInstantInitData() {
+    const tg = getTg();
+    return (tg && tg.initData) || hashLaunch.initData || '';
+  }
+
+  function getInstantUser() {
+    const tg = getTg();
+    return (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || hashLaunch.user || null;
+  }
+
+  const initialNorm = normalizeCatalogPaths(boot.products || [], boot.brand);
+
+  const state = {
+    brand: initialNorm.brand,
+    products: initialNorm.products,
+    activeCategory: 'all',
+    bag: loadJson(STORAGE_BAG_KEY, []),
+    savedTokens: loadJson(STORAGE_TOKENS_KEY, []),
+    adminCode: localStorage.getItem(STORAGE_ADMIN_KEY) || '',
+    isAdmin: false,
+    currentProduct: null,
+    deliveryMethod: 'waitlist',
+    modalSelection: {
+      size: 'L',
+      topColorId: 'ls-black',
+      topSize: 'L',
+      bottomColorId: 'pants-grey',
+      bottomSize: 'L',
+    },
+    utmSource: detectSource(),
+  };
+
+  function loadJson(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveBag() {
+    localStorage.setItem(STORAGE_BAG_KEY, JSON.stringify(state.bag));
+    renderBagIndicators();
+  }
+
+  function detectSource() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('src')) return params.get('src');
+    const tg = getTg();
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+      return tg.initDataUnsafe.start_param;
+    }
+    if (hashLaunch.startParam) return hashLaunch.startParam;
+    return 'direct';
+  }
+
+  function haptic(kind = 'light') {
+    try {
+      const tg = getTg();
+      if (tg && tg.HapticFeedback) {
+        if (kind === 'success' || kind === 'error') {
+          tg.HapticFeedback.notificationOccurred(kind);
+        } else {
+          tg.HapticFeedback.impactOccurred(kind);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function fmtRub(num) {
+    return `${Number(num || 0).toLocaleString('ru-RU')} ₽`;
+  }
+
+  function esc(s) {
+    const d = document.createElement('div');
+    d.textContent = s == null ? '' : String(s);
+    return d.innerHTML;
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('cartToast');
+    document.getElementById('cartToastText').textContent = message;
+    toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 2800);
+  }
+
+  function apiHeaders() {
+    const h = { 'Content-Type': 'application/json' };
+    const initData = getInstantInitData();
+    if (initData) h['X-Telegram-Init-Data'] = initData;
+    if (state.adminCode) h['X-Admin-Code'] = state.adminCode;
+    return h;
+  }
+
+  async function fetchJsonRetry(path, opts) {
+    const fullUrl = `${API_BASE}${path}`;
+    const timeouts = [2800, 3600];
+    let lastErr = null;
+    for (let attempt = 0; attempt < timeouts.length; attempt++) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeouts[attempt]) : null;
+      try {
+        const reqOpts = ctrl ? { ...opts, signal: ctrl.signal } : opts;
+        const r = await fetch(fullUrl, reqOpts);
+        if (timer) clearTimeout(timer);
+        return await r.json();
+      } catch (err) {
+        if (timer) clearTimeout(timer);
+        lastErr = err;
+        if (attempt < timeouts.length - 1) {
+          await new Promise(res => setTimeout(res, 150));
+        }
+      }
+    }
+    throw lastErr;
+  }
+
+  async function apiGet(path) {
+    if (API_BASE) {
+      return fetchJsonRetry(path, { method: 'GET' });
+    }
+    return fetchJsonRetry(path, { headers: apiHeaders() });
+  }
+
+  async function apiPostPublic(path, body) {
+    // Strictly anonymous request: NEVER sends Telegram initData (tg_id, username, name) prior to explicit 152-FZ consent!
+    const payload = { ...(body || {}) };
+    return fetchJsonRetry(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async function apiPost(path, body) {
+    const payload = { ...(body || {}) };
+    if (API_BASE) {
+      const initData = getInstantInitData();
+      if (initData) payload._init_data = initData;
+      if (state.adminCode) payload._admin_code = state.adminCode;
+      return fetchJsonRetry(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload),
+      });
+    }
+    return fetchJsonRetry(path, {
+      method: 'POST',
+      headers: apiHeaders(),
+      body: JSON.stringify(payload),
+    });
+  }
+
+  function getProductThumb(productId) {
+    const p = state.products.find(x => x.id === productId);
+    if (!p) return '';
+    return p.card_thumb || (p.images && p.images[0] && p.images[0].url) || '';
+  }
+
+  // ---------- Polite 1-at-a-Time Background Prewarmer ----------
+  function scheduleIdlePrewarm() {
+    const queue = [];
+    for (const p of state.products) {
+      const imgs = p.images || [];
+      if (imgs[0] && imgs[0].url) queue.push(imgs[0].url);
+      if (imgs[1]) queue.push(imgs[1].preview || imgs[1].url);
+    }
+    let idx = 0;
+    async function step() {
+      if (idx >= queue.length) return;
+      if (isDrawerOpenNow) {
+        setTimeout(step, 900);
+        return;
+      }
+      const nextUrl = queue[idx++];
+      await preloadImage(nextUrl);
+      setTimeout(step, 120);
+    }
+    function startPrewarm() {
+      setTimeout(step, 2200);
+    }
+    if (document.readyState === 'complete') startPrewarm();
+    else window.addEventListener('load', startPrewarm, { once: true });
+  }
+
+  function syncAdminTabVisibility() {
+    const curUser = getInstantUser();
+    const isPinnedAdmin = curUser && Array.isArray(boot.admin_ids) && boot.admin_ids.includes(Number(curUser.id));
+    if (isPinnedAdmin || state.adminCode) {
+      state.isAdmin = true;
+      const navBtn = document.getElementById('navAdminBtn');
+      if (navBtn) navBtn.hidden = false;
+      const reqTab = new URLSearchParams(window.location.search).get('tab');
+      if (reqTab === 'admin' && !document.getElementById('view-admin').classList.contains('is-active')) {
+        switchView('admin');
+      }
+    }
+  }
+
+  // ---------- Instant Boot ----------
+  function init() {
+    bindNavigation();
+    bindFitCalculator();
+    bindDrawers();
+    bindCheckoutForm();
+    bindAdminControls();
+    prefillTelegramUser();
+
+    if (state.brand) {
+      renderCatalog();
+      renderLookbook();
+      renderSizeTables();
+      renderDeliverySeg();
+      scheduleIdlePrewarm();
+    }
+    renderBagIndicators();
+    syncAdminTabVisibility();
+
+    // Defer strictly anonymous source counter (ZERO initData / tg_id / username sent!) & live price sync
+    setTimeout(() => {
+      apiPostPublic('/api/events', {
+        source: state.utmSource,
+      }).catch(() => {});
+
+      if (API_BASE) {
+        apiGet('/api/catalog')
+          .then(res => {
+            if (res && res.ok && Array.isArray(res.products)) {
+              const norm = normalizeCatalogPaths(res.products, res.brand || state.brand);
+              state.products = norm.products;
+              if (norm.brand) state.brand = norm.brand;
+              renderCatalog();
+            }
+          })
+          .catch(() => {});
+      }
+    }, 650);
+  }
+
+  function prefillTelegramUser() {
+    const u = getInstantUser();
+    if (!u) return;
+    const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ').trim();
+    const inpName = document.getElementById('inpName');
+    const inpHandle = document.getElementById('inpHandle');
+    if (fullName && !inpName.value) inpName.value = fullName;
+    if (u.username && !inpHandle.value) inpHandle.value = `@${u.username}`;
+  }
+
+  function renderDeliverySeg() {
+    const seg = document.getElementById('deliverySeg');
+    if (!seg) return;
+    const methods = (state.brand && state.brand.delivery_methods) || [];
+    if (!methods.length) return;
+    if (!methods.some(m => m.id === state.deliveryMethod)) {
+      state.deliveryMethod = methods[0].id;
+    }
+    const hintEl = document.getElementById('lblAddressHint');
+
+    seg.innerHTML = methods.map(m => `
+      <button type="button" class="seg-btn ${m.id === state.deliveryMethod ? 'is-selected' : ''}" data-id="${esc(m.id)}">
+        ${esc(m.label)}
+      </button>
+    `).join('');
+
+    const current = methods.find(m => m.id === state.deliveryMethod);
+    if (current && current.hint && hintEl) hintEl.textContent = current.hint;
+
+    seg.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        haptic('light');
+        state.deliveryMethod = btn.dataset.id;
+        renderDeliverySeg();
+      });
+    });
+  }
+
+  // ---------- Views ----------
+  function switchView(viewName) {
+    haptic('light');
+    document.querySelectorAll('.subnav-link').forEach(b => {
+      b.classList.toggle('is-active', b.dataset.view === viewName);
+    });
+    document.querySelectorAll('.view').forEach(sec => {
+      sec.classList.toggle('is-active', sec.id === `view-${viewName}`);
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (viewName === 'orders') loadMyOrders();
+    if (viewName === 'admin') loadAdminView();
+  }
+
+  function bindNavigation() {
+    document.querySelectorAll('.subnav-link').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+    document.getElementById('btnHome').addEventListener('click', () => switchView('shop'));
+    document.getElementById('btnOpenBag').addEventListener('click', openBagDrawer);
+    document.getElementById('btnStickyCheckout').addEventListener('click', openBagDrawer);
+    document.getElementById('btnToastOpenCart').addEventListener('click', () => {
+      document.getElementById('cartToast').hidden = true;
+      setDrawerOpen('productModal', false);
+      openBagDrawer();
+    });
+  }
+
+  // ---------- Pure White Catalog Grid ----------
+  function renderCatalog() {
+    const grid = document.getElementById('catalogGrid');
+    const items = state.products;
+
+    grid.innerHTML = items.map((p, idx) => {
+      const isWide = p.is_bundle;
+      const cover = p.card_thumb || (p.images && p.images[0] && p.images[0].url) || '';
+      const soldOut = p.available === false;
+      const eager = idx < 4 ? 'eager' : 'lazy';
+      return `
+        <article class="item-card ${isWide ? 'is-wide' : ''}" data-pid="${esc(p.id)}">
+          <div class="item-well">
+            <img src="${esc(cover)}" data-track-url="${esc(cover)}" alt="${esc(p.title)}" class="item-img" loading="${eager}" decoding="async" />
+          </div>
+          <div class="item-caption">
+            <h2 class="item-name">${esc(p.title)}</h2>
+            <div class="item-sub">${esc(p.color_label)}</div>
+            <div class="item-foot-row">
+              <div class="item-price-line">
+                ${soldOut ? '<span style="color:var(--muted);">Стоп</span>' : fmtRub(p.price)}
+                ${(!soldOut && p.old_price) ? `<span class="item-old">${fmtRub(p.old_price)}</span>` : ''}
+              </div>
+              ${soldOut ? '' : '<span class="card-add-hint">+ В корзину</span>'}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.item-img').forEach(imgEl => {
+      const u = imgEl.dataset.trackUrl;
+      if (imgEl.complete && imgEl.naturalWidth > 0) loadedUrls.add(u);
+      else imgEl.addEventListener('load', () => loadedUrls.add(u), { once: true });
+    });
+
+    grid.querySelectorAll('.item-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const prod = state.products.find(x => x.id === card.dataset.pid);
+        if (prod) openProductDrawer(prod, 0);
+      });
+    });
+  }
+
+  // ---------- Character Lookbook Rail ----------
+  function renderLookbook() {
+    const sec = document.getElementById('lookbookSection');
+    const rail = document.getElementById('lookbookRail');
+    const shots = (state.brand && state.brand.lookbook) || [];
+    if (!sec || !rail || !shots.length) return;
+
+    sec.hidden = false;
+    rail.innerHTML = shots.map((sh, idx) => `
+      <article class="lookbook-shot" data-idx="${idx}">
+        <div class="lookbook-frame">
+          <img src="${esc(sh.thumb || sh.full)}" data-track-url="${esc(sh.thumb || sh.full)}" alt="${esc(sh.title)}" loading="lazy" decoding="async" />
+        </div>
+        <div class="lookbook-shot-title">${esc(sh.title)}</div>
+        <div class="lookbook-shot-sub">${esc(sh.caption)}</div>
+      </article>
+    `).join('');
+
+    rail.querySelectorAll('img').forEach(imgEl => {
+      const u = imgEl.dataset.trackUrl;
+      if (imgEl.complete && imgEl.naturalWidth > 0) loadedUrls.add(u);
+      else imgEl.addEventListener('load', () => loadedUrls.add(u), { once: true });
+    });
+
+    rail.querySelectorAll('.lookbook-shot').forEach(el => {
+      el.addEventListener('click', () => {
+        const sh = shots[Number(el.dataset.idx)];
+        if (!sh) return;
+        const prod = state.products.find(x => x.id === sh.product_id);
+        if (prod) openProductDrawer(prod, Number(sh.slide_idx || 0));
+      });
+    });
+  }
+
+  // ---------- Product Drawer & Multi-Item Cart ----------
+  function setDrawerOpen(id, open) {
+    const el = document.getElementById(id);
+    el.classList.toggle('is-open', open);
+    el.setAttribute('aria-hidden', open ? 'false' : 'true');
+    const anyOpen = document.querySelectorAll('.drawer-overlay.is-open').length > 0;
+    isDrawerOpenNow = anyOpen;
+    document.body.style.overflow = anyOpen ? 'hidden' : '';
+  }
+
+  function updateModalButtons() {
+    const prod = state.currentProduct;
+    if (!prod) return;
+    const addBtn = document.getElementById('btnAddToBag');
+    addBtn.classList.remove('is-added');
+    if (prod.available === false) {
+      addBtn.disabled = true;
+      addBtn.textContent = 'Недоступно';
+    } else {
+      addBtn.disabled = false;
+      addBtn.textContent = `+ В корзину · ${fmtRub(prod.price)}`;
+    }
+    const totalQty = state.bag.reduce((s, x) => s + x.qty, 0);
+    const goCartBtn = document.getElementById('btnGoCartFromModal');
+    document.getElementById('modalCartCnt').textContent = String(totalQty);
+    goCartBtn.hidden = totalQty === 0;
+  }
+
+  function getInstantSlideSrc(prod, im, idx) {
+    if (loadedUrls.has(im.url)) return im.url;
+    if (idx === 0 && prod.card_thumb) return prod.card_thumb;
+    if (im.preview && loadedUrls.has(im.preview)) return im.preview;
+    return '';
+  }
+
+  async function upgradeDrawerSlides(prod, startIdx, token) {
+    const imgs = prod.images || [];
+    const track = document.getElementById('modalSwipeTrack');
+    const slideEls = Array.from(track.querySelectorAll('.swipe-slide'));
+
+    // Priority order: opened slide first, then adjacent slides, then remaining
+    const order = [];
+    const pushIdx = i => {
+      if (i >= 0 && i < imgs.length && !order.includes(i)) order.push(i);
+    };
+    pushIdx(startIdx);
+    pushIdx(startIdx + 1);
+    pushIdx(startIdx - 1);
+    for (let i = 0; i < imgs.length; i++) pushIdx(i);
+
+    for (const i of order) {
+      if (drawerLoadToken !== token) return;
+      const im = imgs[i];
+      const slide = slideEls[i];
+      if (!im || !slide) continue;
+      const imgEl = slide.querySelector('img');
+      if (!imgEl) continue;
+
+      // For character slides not yet in RAM, fetch small 13KB preview first if full HD isn't cached yet
+      if (!loadedUrls.has(im.url) && im.preview && !loadedUrls.has(im.preview)) {
+        const okPrev = await preloadImage(im.preview);
+        if (drawerLoadToken !== token) return;
+        if (okPrev && !loadedUrls.has(im.url)) {
+          imgEl.src = im.preview;
+          imgEl.hidden = false;
+          slide.classList.remove('is-loading');
+        }
+      }
+
+      const okFull = await preloadImage(im.url);
+      if (drawerLoadToken !== token) return;
+      if (okFull) {
+        imgEl.src = im.url;
+        imgEl.hidden = false;
+        slide.classList.remove('is-loading');
+      }
+    }
+  }
+
+  function openProductDrawer(prod, startSlideIdx = 0) {
+    haptic('light');
+    state.currentProduct = prod;
+    const token = ++drawerLoadToken;
+    state.modalSelection = {
+      size: 'L',
+      topColorId: 'ls-black',
+      topSize: 'L',
+      bottomColorId: 'pants-grey',
+      bottomSize: 'L',
+    };
+
+    document.getElementById('modalTitle').textContent = prod.title;
+    document.getElementById('modalColor').textContent = prod.color_label;
+    document.getElementById('modalPrice').textContent = fmtRub(prod.price);
+
+    const oldEl = document.getElementById('modalOldPrice');
+    if (prod.old_price) {
+      oldEl.textContent = fmtRub(prod.old_price);
+      oldEl.hidden = false;
+    } else {
+      oldEl.hidden = true;
+    }
+
+    document.getElementById('modalDesc').textContent = prod.description;
+    document.getElementById('modalFabric').textContent = prod.fabric;
+
+    const track = document.getElementById('modalSwipeTrack');
+    const thumbs = document.getElementById('modalThumbs');
+    const imgs = prod.images || [];
+    const safeStart = Math.max(0, Math.min(imgs.length - 1, Number(startSlideIdx || 0)));
+
+    track.innerHTML = imgs.map((im, idx) => {
+      const instantSrc = getInstantSlideSrc(prod, im, idx);
+      const isChar = im.kind === 'character';
+      const loadingCls = instantSrc ? '' : 'is-loading';
+      return `
+        <div class="swipe-slide ${isChar ? 'is-character' : ''} ${loadingCls}">
+          <img ${instantSrc ? `src="${esc(instantSrc)}"` : 'hidden'} alt="${esc(prod.title)}" decoding="sync" />
+        </div>
+      `;
+    }).join('');
+
+    thumbs.innerHTML = imgs.map((im, idx) => `
+      <button type="button" class="angle-tab ${idx === safeStart ? 'is-active' : ''}" data-idx="${idx}">
+        ${esc(im.caption || `Фото ${idx + 1}`)}
+      </button>
+    `).join('');
+
+    thumbs.querySelectorAll('.angle-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        haptic('light');
+        const idx = Number(btn.dataset.idx);
+        track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+        upgradeDrawerSlides(prod, idx, ++drawerLoadToken);
+      });
+    });
+
+    track.onscroll = () => {
+      if (!track.clientWidth) return;
+      const activeIdx = Math.round(track.scrollLeft / track.clientWidth);
+      thumbs.querySelectorAll('.angle-tab').forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
+    };
+
+    const singleBlock = document.getElementById('singleSizeBlock');
+    const bundleBlock = document.getElementById('bundleConfigBlock');
+    if (prod.is_bundle) {
+      singleBlock.hidden = true;
+      bundleBlock.hidden = false;
+      renderBundleControls(prod);
+    } else {
+      singleBlock.hidden = false;
+      bundleBlock.hidden = true;
+      renderSingleSizes(prod.sizes || ['S', 'M', 'L', 'XL']);
+    }
+
+    updateModalButtons();
+    setDrawerOpen('productModal', true);
+
+    requestAnimationFrame(() => {
+      if (safeStart > 0 && track.clientWidth) {
+        track.scrollTo({ left: safeStart * track.clientWidth, behavior: 'instant' });
+      } else {
+        track.scrollLeft = 0;
+      }
+    });
+
+    upgradeDrawerSlides(prod, safeStart, token);
+  }
+
+  function renderSingleSizes(sizes) {
+    const grid = document.getElementById('modalSizeGrid');
+    grid.innerHTML = sizes.map(sz => `
+      <button type="button" class="seg-btn ${sz === state.modalSelection.size ? 'is-selected' : ''}" data-sz="${esc(sz)}">${esc(sz)}</button>
+    `).join('');
+    grid.querySelectorAll('.seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        haptic('light');
+        state.modalSelection.size = b.dataset.sz;
+        renderSingleSizes(sizes);
+      });
+    });
+  }
+
+  function renderBundleControls(prod) {
+    const opts = prod.bundle_options;
+    const tcGrid = document.getElementById('bundleTopColorGrid');
+    const tsGrid = document.getElementById('bundleTopSizeGrid');
+    const bcGrid = document.getElementById('bundleBottomColorGrid');
+    const bsGrid = document.getElementById('bundleBottomSizeGrid');
+
+    tcGrid.innerHTML = opts.top_colors.map(c => `
+      <button type="button" class="seg-btn ${c.id === state.modalSelection.topColorId ? 'is-selected' : ''}" data-id="${esc(c.id)}">${esc(c.label)}</button>
+    `).join('');
+    tcGrid.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+      haptic('light');
+      state.modalSelection.topColorId = b.dataset.id;
+      renderBundleControls(prod);
+    }));
+
+    tsGrid.innerHTML = opts.sizes.map(sz => `
+      <button type="button" class="seg-btn ${sz === state.modalSelection.topSize ? 'is-selected' : ''}" data-sz="${esc(sz)}">${esc(sz)}</button>
+    `).join('');
+    tsGrid.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+      haptic('light');
+      state.modalSelection.topSize = b.dataset.sz;
+      renderBundleControls(prod);
+    }));
+
+    bcGrid.innerHTML = opts.bottom_colors.map(c => `
+      <button type="button" class="seg-btn ${c.id === state.modalSelection.bottomColorId ? 'is-selected' : ''}" data-id="${esc(c.id)}">${esc(c.label)}</button>
+    `).join('');
+    bcGrid.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+      haptic('light');
+      state.modalSelection.bottomColorId = b.dataset.id;
+      renderBundleControls(prod);
+    }));
+
+    bsGrid.innerHTML = opts.sizes.map(sz => `
+      <button type="button" class="seg-btn ${sz === state.modalSelection.bottomSize ? 'is-selected' : ''}" data-sz="${esc(sz)}">${esc(sz)}</button>
+    `).join('');
+    bsGrid.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+      haptic('light');
+      state.modalSelection.bottomSize = b.dataset.sz;
+      renderBundleControls(prod);
+    }));
+  }
+
+  function bindDrawers() {
+    const pOverlay = document.getElementById('productModal');
+    const bOverlay = document.getElementById('bagModal');
+
+    document.getElementById('btnCloseProduct').addEventListener('click', () => setDrawerOpen('productModal', false));
+    pOverlay.addEventListener('click', e => { if (e.target === pOverlay) setDrawerOpen('productModal', false); });
+
+    document.getElementById('btnModalSizeHelp').addEventListener('click', () => {
+      setDrawerOpen('productModal', false);
+      switchView('sizes');
+    });
+
+    document.getElementById('btnGoCartFromModal').addEventListener('click', () => {
+      setDrawerOpen('productModal', false);
+      openBagDrawer();
+    });
+
+    document.getElementById('btnKeepShopping').addEventListener('click', () => {
+      setDrawerOpen('bagModal', false);
+    });
+
+    document.getElementById('btnAddToBag').addEventListener('click', () => {
+      const prod = state.currentProduct;
+      if (!prod || prod.available === false) return;
+      haptic('medium');
+
+      let entry;
+      let toastLabel = '';
+      if (prod.is_bundle) {
+        const tc = prod.bundle_options.top_colors.find(x => x.id === state.modalSelection.topColorId);
+        const bc = prod.bundle_options.bottom_colors.find(x => x.id === state.modalSelection.bottomColorId);
+        const key = `full-set:${state.modalSelection.topColorId}:${state.modalSelection.topSize}:${state.modalSelection.bottomColorId}:${state.modalSelection.bottomSize}`;
+        entry = {
+          key,
+          product_id: prod.id,
+          title: prod.title,
+          is_bundle: true,
+          top_color_id: state.modalSelection.topColorId,
+          top_color_label: tc ? tc.label : state.modalSelection.topColorId,
+          top_size: state.modalSelection.topSize,
+          bottom_color_id: state.modalSelection.bottomColorId,
+          bottom_color_label: bc ? bc.label : state.modalSelection.bottomColorId,
+          bottom_size: state.modalSelection.bottomSize,
+          price: prod.price,
+          qty: 1,
+        };
+        toastLabel = 'Сет добавлен в корзину';
+      } else {
+        const key = `${prod.id}:${state.modalSelection.size}`;
+        entry = {
+          key,
+          product_id: prod.id,
+          title: prod.title,
+          color_label: prod.color_label,
+          is_bundle: false,
+          size: state.modalSelection.size,
+          price: prod.price,
+          qty: 1,
+        };
+        toastLabel = `${prod.title} (${state.modalSelection.size}) — в корзине`;
+      }
+
+      const existing = state.bag.find(x => x.key === entry.key);
+      if (existing) existing.qty += 1;
+      else state.bag.push(entry);
+
+      saveBag();
+      updateModalButtons();
+
+      // Visual confirmation right on the button + keep browsing easily!
+      const addBtn = document.getElementById('btnAddToBag');
+      addBtn.classList.add('is-added');
+      addBtn.textContent = '✓ Добавлено! Ещё +1';
+      setTimeout(() => {
+        if (state.currentProduct === prod) updateModalButtons();
+      }, 1200);
+
+      showToast(toastLabel);
+    });
+
+    document.getElementById('btnCloseBag').addEventListener('click', () => setDrawerOpen('bagModal', false));
+    bOverlay.addEventListener('click', e => { if (e.target === bOverlay) setDrawerOpen('bagModal', false); });
+
+    // 152-FZ Standalone Consent drawer + Privacy Policy drawer & self-service erasure
+    const consOverlay = document.getElementById('consentModal');
+    const openConsent = e => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const leg = (state.brand && state.brand.legal) || {};
+      const verEl = document.getElementById('consentVersionInfo');
+      if (verEl) {
+        verEl.textContent = `Редакция ${leg.consent_version || '1.4 от 02.12.2026'} (отдельный документ в соответствии с ч. 1 ст. 9 № 152-ФЗ)`;
+      }
+      setDrawerOpen('consentModal', true);
+    };
+    const btnFooterConsent = document.getElementById('btnFooterConsent');
+    if (btnFooterConsent) btnFooterConsent.addEventListener('click', openConsent);
+    const btnCheckoutConsent = document.getElementById('btnCheckoutConsent');
+    if (btnCheckoutConsent) btnCheckoutConsent.addEventListener('click', openConsent);
+    document.getElementById('btnCloseConsent').addEventListener('click', () => setDrawerOpen('consentModal', false));
+    consOverlay.addEventListener('click', e => { if (e.target === consOverlay) setDrawerOpen('consentModal', false); });
+
+    const privOverlay = document.getElementById('privacyModal');
+    const openPrivacy = e => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const leg = (state.brand && state.brand.legal) || {};
+      const contacts = [leg.contact_tg || '@bezrabotny_drop_bot', leg.contact_email].filter(Boolean).join(' · ');
+      document.getElementById('legalOperatorInfo').textContent =
+        `Редакция ${leg.policy_version || '1.4 от 02.12.2026'} · ${leg.operator_name || 'Витрина «Безработный»'} · Контакты: ${contacts}`;
+      setDrawerOpen('privacyModal', true);
+    };
+    document.getElementById('btnFooterPrivacy').addEventListener('click', openPrivacy);
+    document.getElementById('btnCheckoutPrivacy').addEventListener('click', openPrivacy);
+    document.getElementById('btnClosePrivacy').addEventListener('click', () => setDrawerOpen('privacyModal', false));
+    privOverlay.addEventListener('click', e => { if (e.target === privOverlay) setDrawerOpen('privacyModal', false); });
+
+    document.getElementById('btnDeleteMyData').addEventListener('click', async () => {
+      if (!window.confirm('Удалить ваши персональные данные (имя, телефон, город) из базы в соответствии со ст. 21 152-ФЗ?')) return;
+      try {
+        const res = await apiPost('/api/privacy/delete', {
+          tokens: state.savedTokens,
+        });
+        if (!res || !res.ok) {
+          showToast((res && res.error) || 'Откройте витрину в Telegram или отправьте /delete_my_data боту');
+          return;
+        }
+        state.savedTokens = [];
+        localStorage.removeItem(STORAGE_TOKENS_KEY);
+        showToast('Персональные данные удалены');
+        loadMyOrders();
+      } catch (_) {
+        showToast('Отправьте /delete_my_data в чате с ботом');
+      }
+    });
+
+    document.getElementById('btnSuccessDone').addEventListener('click', () => {
+      setDrawerOpen('bagModal', false);
+      switchView('orders');
+    });
+  }
+
+  // ---------- Shopping Cart & Checkout ----------
+  function renderBagIndicators() {
+    const totalQty = state.bag.reduce((s, x) => s + x.qty, 0);
+    const totalSum = state.bag.reduce((s, x) => s + x.price * x.qty, 0);
+
+    const cntEl = document.getElementById('bagCount');
+    cntEl.textContent = String(totalQty);
+    cntEl.classList.toggle('has-items', totalQty > 0);
+
+    const dock = document.getElementById('stickyBar');
+    if (totalQty > 0) {
+      dock.hidden = false;
+      const word = totalQty === 1 ? 'вещь' : (totalQty < 5 ? 'вещи' : 'вещей');
+      document.getElementById('stickyItemsLabel').textContent = `Корзина · ${totalQty} ${word}`;
+      document.getElementById('stickyTotal').textContent = `${fmtRub(totalSum)} →`;
+    } else {
+      dock.hidden = true;
+    }
+  }
+
+  function openBagDrawer() {
+    haptic('light');
+    document.getElementById('bagFormWrap').hidden = false;
+    document.getElementById('orderSuccessView').hidden = true;
+    document.getElementById('checkoutError').hidden = true;
+    renderBagItems();
+    setDrawerOpen('bagModal', true);
+  }
+
+  function renderBagItems() {
+    const emptyEl = document.getElementById('bagEmptyState');
+    const filledEl = document.getElementById('bagFilledState');
+    const listEl = document.getElementById('bagItemsList');
+
+    if (!state.bag.length) {
+      emptyEl.hidden = false;
+      filledEl.hidden = true;
+      return;
+    }
+    emptyEl.hidden = true;
+    filledEl.hidden = false;
+
+    const totalSum = state.bag.reduce((s, x) => s + x.price * x.qty, 0);
+    document.getElementById('bagTotalSum').textContent = fmtRub(totalSum);
+
+    listEl.innerHTML = state.bag.map((it, idx) => {
+      const sub = it.is_bundle
+        ? `Верх: ${it.top_color_label} (${it.top_size}) · Штаны: ${it.bottom_color_label} (${it.bottom_size})`
+        : `${it.color_label} · Размер ${it.size}`;
+      const thumb = getProductThumb(it.product_id);
+      return `
+        <div class="bag-row">
+          ${thumb ? `<img src="${esc(thumb)}" alt="" class="bag-thumb" />` : ''}
+          <div class="bag-row-main">
+            <div class="bag-row-title">${esc(it.title)}</div>
+            <div class="bag-row-sub">${esc(sub)}</div>
+            <div class="bag-controls-line">
+              <div class="stepper">
+                <button type="button" class="step-btn" data-act="dec" data-idx="${idx}">−</button>
+                <span class="step-val">${it.qty}</span>
+                <button type="button" class="step-btn" data-act="inc" data-idx="${idx}">+</button>
+              </div>
+              <button type="button" class="remove-btn" data-remove="${idx}">Удалить</button>
+            </div>
+          </div>
+          <div style="font-weight:600; white-space:nowrap;">${fmtRub(it.price * it.qty)}</div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        haptic('light');
+        const idx = Number(btn.dataset.idx);
+        if (btn.dataset.act === 'inc') state.bag[idx].qty += 1;
+        else {
+          state.bag[idx].qty -= 1;
+          if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+        }
+        saveBag();
+        renderBagItems();
+      });
+    });
+
+    listEl.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        haptic('light');
+        state.bag.splice(Number(btn.dataset.remove), 1);
+        saveBag();
+        renderBagItems();
+      });
+    });
+  }
+
+  function bindCheckoutForm() {
+    document.getElementById('checkoutForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const errEl = document.getElementById('checkoutError');
+      errEl.hidden = true;
+
+      const consentAccepted = document.getElementById('inpConsent').checked;
+      if (!consentAccepted) {
+        haptic('error');
+        errEl.textContent = 'Поставьте галочку согласия на обработку персональных данных';
+        errEl.hidden = false;
+        return;
+      }
+
+      const marketingChk = document.getElementById('inpMarketingConsent');
+      const marketingConsent = Boolean(marketingChk && marketingChk.checked);
+      const submittedName = document.getElementById('inpName').value.trim();
+
+      const leg = (state.brand && state.brand.legal) || {};
+      const payload = {
+        customer_name: submittedName,
+        phone: document.getElementById('inpPhone').value.trim(),
+        contact_handle: document.getElementById('inpHandle').value.trim(),
+        delivery_method: 'waitlist',
+        city_address: document.getElementById('inpAddress').value.trim(),
+        comment: document.getElementById('inpComment').value.trim(),
+        items: state.bag,
+        utm_source: state.utmSource,
+        consent_accepted: true,
+        marketing_consent: marketingConsent,
+        policy_version: leg.policy_version || '1.4 от 02.12.2026',
+        consent_version: leg.consent_version || '1.4 от 02.12.2026',
+      };
+
+      const submitBtn = document.getElementById('btnSubmitOrder');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляем заявку...';
+
+      try {
+        const res = await apiPost('/api/orders', payload);
+        if (!res.ok) {
+          haptic('error');
+          errEl.textContent = res.error || 'Проверьте заполнение полей';
+          errEl.hidden = false;
+          return;
+        }
+        haptic('success');
+        const order = res.order;
+        if (res.order_token && !state.savedTokens.includes(res.order_token)) {
+          state.savedTokens.unshift(res.order_token);
+          localStorage.setItem(STORAGE_TOKENS_KEY, JSON.stringify(state.savedTokens.slice(0, 20)));
+        }
+        state.bag = [];
+        saveBag();
+        document.getElementById('inpConsent').checked = false;
+        if (marketingChk) marketingChk.checked = false;
+        document.getElementById('inpComment').value = '';
+
+        const cityPart = order.city_address ? `<div>Город: ${esc(order.city_address)}</div>` : '';
+        document.getElementById('successOrderCode').textContent = order.order_code;
+        document.getElementById('successOrderSummary').innerHTML = `
+          <div>${esc(submittedName)}${order.phone_masked ? ` · ${esc(order.phone_masked)}` : ''}</div>
+          ${cityPart}
+          <div style="margin-top:4px;">Ориентировочно: <strong>${fmtRub(order.total_amount)}</strong></div>
+        `;
+        document.getElementById('bagFormWrap').hidden = true;
+        document.getElementById('orderSuccessView').hidden = false;
+      } catch (_) {
+        errEl.textContent = 'Не удалось достучаться до сервера в РФ — если у вас включён VPN, отключите его на 5 секунд и нажмите кнопку ещё раз.';
+        errEl.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Записаться в лист ожидания';
+      }
+    });
+  }
+
+  // ---------- Fit & Measurements ----------
+  function renderSizeTables() {
+    if (!state.brand || !state.brand.size_guide) return;
+    document.querySelector('#topsSizeTable tbody').innerHTML = state.brand.size_guide.tops.map(r => `
+      <tr><td><strong>${esc(r.size)}</strong></td><td>${esc(r.height)}</td><td>${esc(r.chest)}</td><td>${esc(r.length)}</td><td>${esc(r.sleeve)}</td></tr>
+    `).join('');
+    document.querySelector('#bottomsSizeTable tbody').innerHTML = state.brand.size_guide.bottoms.map(r => `
+      <tr><td><strong>${esc(r.size)}</strong></td><td>${esc(r.height)}</td><td>${esc(r.waist)}</td><td>${esc(r.outseam)}</td><td>${esc(r.hem)}</td></tr>
+    `).join('');
+  }
+
+  function bindFitCalculator() {
+    const hInp = document.getElementById('calcHeight');
+    const wInp = document.getElementById('calcWeight');
+    const out = document.getElementById('fitResult');
+    const calc = () => {
+      const h = Number(hInp.value);
+      const w = Number(wInp.value);
+      if (!h || h < 145 || h > 220) {
+        out.textContent = 'Введите ваш рост — подскажем размер верха и штанов.';
+        return;
+      }
+      let sz = 'L';
+      if (h < 171) sz = 'S';
+      else if (h < 179) sz = 'M';
+      else if (h < 187) sz = 'L';
+      else sz = 'XL';
+      if (w && w > 92 && sz === 'M') sz = 'L';
+      if (w && w > 102 && sz === 'L') sz = 'XL';
+      out.innerHTML = `Рекомендуемый размер: <strong>${sz}</strong>`;
+    };
+    hInp.addEventListener('input', calc);
+    wInp.addEventListener('input', calc);
+  }
+
+  // ---------- My Orders ----------
+  async function loadMyOrders() {
+    const box = document.getElementById('myOrdersList');
+    box.innerHTML = '<p class="page-lead">Загрузка...</p>';
+    const tokens = state.savedTokens.join(',');
+    let orders = [];
+    try {
+      const res = await apiPost('/api/my-orders', { tokens });
+      orders = (res && res.orders) || [];
+    } catch (_) {
+      box.innerHTML = '<p class="page-lead">Не удалось загрузить список заявок. Попробуйте обновить вкладку через пару секунд.</p>';
+      return;
+    }
+
+    if (!orders.length) {
+      box.innerHTML = '<p class="page-lead">Активных заявок пока нет.</p>';
+      return;
+    }
+
+    box.innerHTML = orders.map(o => {
+      const itemsHtml = (o.items || []).map(it =>
+        it.is_bundle
+          ? `<div>Полный сет: верх ${esc(it.top_color_label)} (${esc(it.top_size)}) + штаны ${esc(it.bottom_color_label)} (${esc(it.bottom_size)}) × ${it.qty}</div>`
+          : `<div>${esc(it.title)} (${esc(it.color_label)}) · ${esc(it.size)} × ${it.qty}</div>`
+      ).join('');
+      const cityTail = o.city_address ? ` · ${esc(o.city_address)}` : '';
+      return `
+        <div class="entry-card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <strong>${esc(o.order_code)}</strong>
+            <span class="status-pill">${esc(STATUS_NAMES[o.status] || o.status)}</span>
+          </div>
+          <div style="font-size:13.5px; margin-bottom:8px;">${itemsHtml}</div>
+          <div style="font-size:12.5px; color:var(--muted);">
+            Ориентировочно ${fmtRub(o.total_amount)} · ${esc(o.delivery_label || 'Лист ожидания')}${cityTail}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ---------- Owner Management ----------
+  function bindAdminControls() {
+    const filterSel = document.getElementById('adminOrderFilter');
+    if (filterSel) filterSel.addEventListener('change', () => loadAdminView());
+    const retryBtn = document.getElementById('btnRetryAdmin');
+    if (retryBtn) retryBtn.addEventListener('click', () => loadAdminView());
+    const expBtn = document.getElementById('btnExportXlsx');
+    if (expBtn) {
+      expBtn.addEventListener('click', async () => {
+        haptic('light');
+        expBtn.disabled = true;
+        const origText = expBtn.textContent;
+        expBtn.textContent = 'Подготовка...';
+        try {
+          // Direct HTTPS download from Amvera RU server via 90-sec one-time token (zero PII sent through api.telegram.org)
+          const r = await apiPost('/api/admin/export-link', {});
+          if (r && r.ok && r.download_url) {
+            haptic('success');
+            const tg = getTg();
+            if (tg && typeof tg.openLink === 'function') {
+              tg.openLink(r.download_url);
+            } else {
+              window.open(r.download_url, '_blank');
+            }
+            showToast('Скачивание Excel напрямую с сервера РФ');
+            return;
+          }
+          showToast('Не удалось сформировать ссылку выгрузки');
+        } catch (_) {
+          showToast('Повторите выгрузку через пару секунд');
+        } finally {
+          expBtn.disabled = false;
+          expBtn.textContent = origText;
+        }
+      });
+    }
+  }
+
+  async function loadAdminView() {
+    const content = document.getElementById('adminContent');
+    const statusBox = document.getElementById('adminStatusBox');
+    const statusText = document.getElementById('adminStatusText');
+    const retryBtn = document.getElementById('btnRetryAdmin');
+    if (statusBox && content.hidden) {
+      statusBox.hidden = false;
+      statusText.textContent = 'Подключение к серверу базы данных в РФ (Amvera Москва)...';
+      if (retryBtn) retryBtn.hidden = true;
+    }
+
+    const flt = document.getElementById('adminOrderFilter').value || 'all';
+    let res = null;
+    try {
+      res = await apiPost('/api/admin/dashboard', { status: flt });
+    } catch (_) {
+      content.hidden = true;
+      if (statusBox) {
+        statusBox.hidden = false;
+        statusText.innerHTML =
+          '<strong>Не удалось подключиться к российскому серверу базы данных (Amvera Москва).</strong><br/><br/>' +
+          'База ПДн по требованию 152-ФЗ хранится в РФ, и анти-DDoS защита дата-центра блокирует входящие запросы с включённого зарубежного VPN.<br/><br/>' +
+          'Отключите VPN на время просмотра заявок (или включите в VPN обход для российских IP/сайтов) и нажмите кнопку ниже:';
+        if (retryBtn) retryBtn.hidden = false;
+      }
+      return;
+    }
+    if (!res || !res.ok) {
+      content.hidden = true;
+      if (statusBox) {
+        statusBox.hidden = false;
+        statusText.textContent = 'Для доступа к разделу «Управление» откройте каталог внутри Telegram с аккаунта администратора.';
+        if (retryBtn) retryBtn.hidden = false;
+      }
+      return;
+    }
+
+    if (statusBox) statusBox.hidden = true;
+    state.isAdmin = true;
+    content.hidden = false;
+    const s = res.stats;
+
+    document.getElementById('adminKpis').innerHTML = `
+      <div class="metric-box"><div class="metric-val">${s.active_orders}</div><div class="metric-lbl">Заявок (новых: ${s.by_status.new || 0})</div></div>
+      <div class="metric-box"><div class="metric-val">${fmtRub(s.active_revenue)}</div><div class="metric-lbl">На сумму (предзаказ)</div></div>
+      <div class="metric-box"><div class="metric-val">${s.marketing_subscribers || 0}</div><div class="metric-lbl">Согласие рассылки (38-ФЗ)</div></div>
+      <div class="metric-box"><div class="metric-val">${s.webapp_opens || 0}</div><div class="metric-lbl">Открытий каталога</div></div>
+    `;
+
+    const prodBody = document.querySelector('#adminProdTable tbody');
+    const prodEntries = Object.entries(s.production || {});
+    prodBody.innerHTML = prodEntries.length
+      ? prodEntries.map(([name, c]) => `
+          <tr><td>${esc(name)}</td><td>${c.S}</td><td>${c.M}</td><td>${c.L}</td><td>${c.XL}</td><td><strong>${c.TOTAL}</strong></td></tr>
+        `).join('')
+      : '<tr><td colspan="6" style="color:var(--muted);">Пока нет активных заявок</td></tr>';
+
+    const catList = document.getElementById('adminCatalogList');
+    const prods = (res.catalog && res.catalog.products) || [];
+    catList.innerHTML = prods.map(p => `
+      <div class="admin-row">
+        <div>
+          <div style="font-size:13.5px; font-weight:600;">${esc(p.title)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(p.color_label)}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="number" class="price-mini" data-pid="${esc(p.id)}" value="${p.price}" />
+          <button type="button" class="btn-ghost-sm js-save-price" data-pid="${esc(p.id)}">₽</button>
+          <button type="button" class="btn-ghost-sm js-toggle-avail" data-pid="${esc(p.id)}" data-avail="${p.available !== false ? '1' : '0'}">
+            ${p.available !== false ? 'Вкл' : 'Стоп'}
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    catList.querySelectorAll('.js-save-price').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const pid = btn.dataset.pid;
+        const inp = catList.querySelector(`.price-mini[data-pid="${pid}"]`);
+        const r = await apiPost('/api/admin/product', { product_id: pid, price: Number(inp.value) });
+        if (r.ok && r.catalog) {
+          state.products = normalizeCatalogPaths(r.catalog.products, state.brand).products;
+          renderCatalog();
+        }
+        haptic('success');
+        loadAdminView();
+      });
+    });
+
+    catList.querySelectorAll('.js-toggle-avail').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const pid = btn.dataset.pid;
+        const r = await apiPost('/api/admin/product', { product_id: pid, available: btn.dataset.avail !== '1' });
+        if (r.ok && r.catalog) {
+          state.products = normalizeCatalogPaths(r.catalog.products, state.brand).products;
+          renderCatalog();
+        }
+        loadAdminView();
+      });
+    });
+
+    const ordBox = document.getElementById('adminOrdersList');
+    const orders = res.orders || [];
+    if (!orders.length) {
+      ordBox.innerHTML = '<p class="page-lead">Нет заявок.</p>';
+      return;
+    }
+    ordBox.innerHTML = orders.map(o => {
+      const itemsStr = (o.items || []).map(it =>
+        it.is_bundle
+          ? `Сет [${it.top_color_label} ${it.top_size} + ${it.bottom_color_label} ${it.bottom_size}] ×${it.qty}`
+          : `${it.title} (${it.color_label}, ${it.size}) ×${it.qty}`
+      ).join('; ');
+      const tgDisp = o.tg_username ? `@${o.tg_username}` : (o.contact_handle || '—');
+      const tgChatHref = o.tg_username ? `https://t.me/${encodeURIComponent(o.tg_username.replace(/^@/, ''))}` : '';
+      const commentLine = o.comment ? `<div style="font-size:12.5px; margin-bottom:5px;">Комментарий: ${esc(o.comment)}</div>` : '';
+      const consVer = o.consent_version || o.policy_version || '1.4';
+      return `
+        <div class="entry-card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <strong>${esc(o.order_code)} · ${fmtRub(o.total_amount)}</strong>
+            <select class="clean-select js-ord-status" data-oid="${o.id}">
+              ${Object.entries(STATUS_NAMES).map(([k, lbl]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${lbl}</option>`).join('')}
+            </select>
+          </div>
+          <div style="font-size:13.5px; margin-bottom:4px;">
+            <strong>${esc(o.customer_name)}</strong> · ${esc(o.phone)} · ${tgChatHref ? `<a href="${tgChatHref}" target="_blank" rel="noopener" style="color:var(--ink);">${esc(tgDisp)}</a>` : esc(tgDisp)}
+          </div>
+          <div style="font-size:13px; margin-bottom:5px;">${esc(itemsStr)}</div>
+          ${commentLine}
+          <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
+            Город: ${esc(o.city_address || '—')} · Источник: ${esc(o.utm_source || 'direct')}<br/>
+            Согласие ПДн (152-ФЗ): ${o.consent_accepted !== 0 && o.consent_at ? `Да (${esc(o.consent_at)}, ред. ${esc(consVer)})` : 'Да'} · Рассылка (38-ФЗ): ${o.marketing_consent ? `Да (${esc(o.marketing_consent_at || o.created_at)})` : 'Нет'}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    ordBox.querySelectorAll('.js-ord-status').forEach(sel => {
+      sel.addEventListener('change', async () => {
+        await apiPost('/api/admin/order-status', { order_id: Number(sel.dataset.oid), status: sel.value });
+        haptic('success');
+        loadAdminView();
+      });
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
